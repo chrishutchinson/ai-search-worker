@@ -13,6 +13,12 @@
 
 export default {
 	async fetch(request, env, ctx): Promise<Response> {
-		return new Response("Hello World!");
+		const instance = env.AI_SEARCH.get('shrill-bonus-44df');
+
+		const res = await instance.items.upload('test.md', '# Hello World\nThis is a test file for AI Search.');
+
+		console.log(res);
+
+		return new Response('Hello World!');
 	},
 } satisfies ExportedHandler<Env>;
